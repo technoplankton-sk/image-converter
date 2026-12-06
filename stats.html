@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика посещений — Конвертер изображений</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 18px;
+        }
+        .stat-box-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .stat-box-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .table-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+        }
+        .table-card h2 {
+            font-size: 1.15rem;
+            margin-bottom: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--card-border);
+        }
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .auth-box {
+            max-width: 400px;
+            margin: 60px auto;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+        }
+        .auth-box h2 {
+            margin-bottom: 14px;
+        }
+        .auth-box input {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        .country-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .country-chip {
+            background-color: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+        }
+        .country-chip strong {
+            color: var(--accent);
+            margin-left: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Блок входа -->
+        <div class="auth-box" id="authBox">
+            <h2>Статистика посещений</h2>
+            <p class="subtitle" style="margin-bottom: 16px;">Введите пароль администратора для авторизации в Firebase</p>
+            <div class="control-group">
+                <input type="password" id="passwordInput" placeholder="Пароль">
+            </div>
+            <button type="button" class="btn btn-primary" id="loginBtn" style="width: 100%;">Войти</button>
+            <p id="authError" style="color: var(--danger); font-size: 0.85rem; margin-top: 10px;"></p>
+        </div>
+
+        <!-- Основная панель статистики -->
+        <div id="dashboard" style="display: none;">
+            <header class="header">
+                <div class="header-top">
+                    <h1>Статистика посещений сайта</h1>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-primary btn-small" id="refreshBtn">Обновить</button>
+                        <button type="button" class="btn btn-danger btn-small" id="clearStatsBtn">Очистить статистику</button>
+                        <button type="button" class="btn btn-secondary btn-small" id="logoutBtn">Выйти</button>
+                        <a href="index.html" class="btn btn-secondary btn-small">На сайт</a>
+                    </div>
+                </div>
+                <p class="subtitle" id="dataSourceLabel">Загрузка данных...</p>
+            </header>
+
+            <div class="stats-summary">
+                <div class="stat-box">
+                    <div class="stat-box-label">Всего визитов</div>
+                    <div class="stat-box-value" id="totalVisits">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-label">Визитов за сегодня</div>
+                    <div class="stat-box-value" id="todayVisits">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-label">Уникальных стран</div>
+                    <div class="stat-box-value" id="totalCountries">0</div>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <h2>Посещения по странам</h2>
+                <div class="country-chips" id="countryStats"></div>
+            </div>
+
+            <div class="table-card">
+                <h2>Журнал посещений (последние 200 записей)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Дата и время</th>
+                            <th>Страна</th>
+                            <th>Город</th>
+                            <th>Устройство</th>
+                            <th>Источник</th>
+                        </tr>
+                    </thead>
+                    <tbody id="visitsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const FIREBASE_CONFIG = {
+            apiKey: 'AIzaSyCnM_zVn2CGwP6KAoJm3CIdD5UvVRiuVbU',
+            databaseURL: 'https://universal-image-converte-847b3-default-rtdb.firebaseio.com'
+        };
+        const ADMIN_EMAIL = 'admin@converter.local';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('converter_theme') === 'light') {
+                document.body.classList.add('light-theme');
+            }
+
+            const authBox = document.getElementById('authBox');
+            const dashboard = document.getElementById('dashboard');
+            const passwordInput = document.getElementById('passwordInput');
+            const loginBtn = document.getElementById('loginBtn');
+            const authError = document.getElementById('authError');
+
+            function showDashboard() {
+                authBox.style.display = 'none';
+                dashboard.style.display = 'block';
+                loadStats();
+            }
+
+            function logout() {
+                sessionStorage.removeItem('fb_admin_token');
+                dashboard.style.display = 'none';
+                authBox.style.display = 'block';
+                passwordInput.value = '';
+            }
+
+            if (sessionStorage.getItem('fb_admin_token')) {
+                showDashboard();
+            }
+
+            loginBtn.addEventListener('click', async () => {
+                authError.textContent = '';
+                const password = passwordInput.value;
+                if (!password) {
+                    authError.textContent = 'Введите пароль';
+                    return;
+                }
+
+                loginBtn.disabled = true;
+                loginBtn.textContent = 'Проверка...';
+
+                try {
+                    const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            email: ADMIN_EMAIL,
+                            password: password,
+                            returnSecureToken: true
+                        })
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.idToken) {
+                        throw new Error('Неверный пароль или пользователь не создан в Firebase Auth');
+                    }
+                    sessionStorage.setItem('fb_admin_token', data.idToken);
+                    showDashboard();
+                } catch (err) {
+                    authError.textContent = err.message;
+                } finally {
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Войти';
+                }
+            });
+
+            passwordInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') loginBtn.click();
+            });
+
+            document.getElementById('refreshBtn').addEventListener('click', loadStats);
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+
+            document.getElementById('clearStatsBtn').addEventListener('click', async () => {
+                if (!confirm('Точно удалить всю историю посещений из базы?')) return;
+                const token = sessionStorage.getItem('fb_admin_token');
+                if (!token) return logout();
+
+                const cleanUrl = FIREBASE_CONFIG.databaseURL.replace(/\/+$/, '');
+                const res = await fetch(`${cleanUrl}/visits.json?auth=${encodeURIComponent(token)}`, {
+                    method: 'DELETE'
+                });
+                if (res.status === 401) {
+                    alert('Сессия истекла, войдите снова.');
+                    return logout();
+                }
+                localStorage.removeItem('local_visits_log');
+                loadStats();
+            });
+
+            async function loadStats() {
+                const dataSourceLabel = document.getElementById('dataSourceLabel');
+                const token = sessionStorage.getItem('fb_admin_token');
+                if (!token) return logout();
+
+                dataSourceLabel.textContent = 'Загрузка данных из защищённой базы Firebase...';
+                let visits = [];
+
+                try {
+                    const cleanUrl = FIREBASE_CONFIG.databaseURL.replace(/\/+$/, '');
+                    const res = await fetch(`${cleanUrl}/visits.json?auth=${encodeURIComponent(token)}`);
+                    if (res.status === 401) {
+                        alert('Срок действия сессии истёк, введите пароль ещё раз.');
+                        return logout();
+                    }
+                    const data = await res.json();
+                    if (data && data.error) {
+                        throw new Error(data.error);
+                    }
+                    if (data && typeof data === 'object') {
+                        visits = Object.values(data);
+                    }
+                    dataSourceLabel.textContent = 'Подключено к Firebase (доступ защищён авторизацией)';
+                } catch (err) {
+                    dataSourceLabel.textContent = 'Ошибка доступа к базе: ' + err.message;
+                }
+
+                visits.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                renderStats(visits);
+            }
+
+            function renderStats(visits) {
+                document.getElementById('totalVisits').textContent = visits.length;
+
+                const todayStart = new Date();
+                todayStart.setHours(0, 0, 0, 0);
+                const todayCount = visits.filter(v => (v.timestamp || 0) >= todayStart.getTime()).length;
+                document.getElementById('todayVisits').textContent = todayCount;
+
+                const countryMap = {};
+                visits.forEach(v => {
+                    const c = v.country || 'Неизвестно';
+                    countryMap[c] = (countryMap[c] || 0) + 1;
+                });
+
+                const sortedCountries = Object.entries(countryMap).sort((a, b) => b[1] - a[1]);
+                document.getElementById('totalCountries').textContent = sortedCountries.length;
+
+                const countryStatsEl = document.getElementById('countryStats');
+                if (sortedCountries.length === 0) {
+                    countryStatsEl.innerHTML = '<span style="color: var(--text-muted);">Пока нет данных</span>';
+                } else {
+                    countryStatsEl.innerHTML = sortedCountries
+                        .map(([country, count]) => `<div class="country-chip">${escapeHtml(country)}<strong>${count}</strong></div>`)
+                        .join('');
+                }
+
+                const tbody = document.getElementById('visitsTableBody');
+                const recent = visits.slice(0, 200);
+
+                if (recent.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="color: var(--text-muted); text-align: center;">Записей пока нет</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = recent.map(v => {
+                    const timeText = v.timestamp ? new Date(v.timestamp).toLocaleString('ru-RU') : (v.dateStr || '—');
+                    return `
+                        <tr>
+                            <td>${escapeHtml(timeText)}</td>
+                            <td>${escapeHtml(v.country || 'Неизвестно')}</td>
+                            <td>${escapeHtml(v.city || '—')}</td>
+                            <td>${escapeHtml(v.device || '—')}</td>
+                            <td>${escapeHtml(v.referrer || 'Прямой заход')}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            function escapeHtml(str) {
+                return String(str).replace(/[&<>"']/g, (m) => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                }[m]));
+            }
+        });
+    </script>
+</body>
+</html>
