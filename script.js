@@ -7,6 +7,125 @@ document.addEventListener('DOMContentLoaded', () => {
         appId: '1:37780013185:web:a288e3a7366b8d47e94d80'
     };
 
+    // Словарь переводов RU / EN
+    const I18N = {
+        ru: {
+            pageTitle: 'Бесплатный онлайн конвертер и сжиматель изображений — JPG, PNG, WEBP, AVIF, HEIC, SVG, ICO',
+            mainTitle: 'Конвертер и сжиматель картинок',
+            freeBadge: '100% Бесплатно • Без регистрации',
+            themeLight: 'Светлая тема',
+            themeDark: 'Тёмная тема',
+            subtitle: 'Полностью бесплатная локальная обработка прямо в браузере без загрузки файлов на сервер. Поддержка JPG, PNG, WEBP, AVIF, HEIC, SVG, TIFF, BMP, GIF, ICO.',
+            dropTitle: 'Перетащите изображения сюда или нажмите для выбора',
+            dropDesc: 'Можно закинуть сразу пачку разных форматов или вставить картинку из буфера (Ctrl + V)',
+            selectFiles: 'Выбрать файлы',
+            labelFormat: 'Целевой формат:',
+            optWebp: 'WEBP (для сайтов, компактный)',
+            optJpg: 'JPG (универсальный)',
+            optPng: 'PNG (без потерь, с прозрачностью)',
+            optAvif: 'AVIF (максимальное сжатие)',
+            optIco: 'ICO (фавиконка для сайта)',
+            optBmp: 'BMP (растр без сжатия)',
+            labelQuality: 'Качество сжатия:',
+            labelMaxWidth: 'Макс. ширина (px, пусто = оригинал):',
+            phMaxWidth: 'Например: 1200',
+            labelTargetKb: 'Сжать до веса (КБ, опционально):',
+            phTargetKb: 'Например: 60',
+            transformLabel: 'Поворот и отражение (для всех):',
+            btnFlipH: '⇄ По горизонтали',
+            btnFlipV: '⇅ По вертикали',
+            btnReset: 'Сбросить',
+            labelBgColor: 'Фон для прозрачных картинок (для JPG / BMP):',
+            labelIcoSize: 'Размер иконки ICO:',
+            autoRecalc: 'Автопересчёт при изменении настроек',
+            btnReprocess: 'Пересчитать все',
+            btnDownloadAll: 'Скачать всё (ZIP)',
+            btnClearAll: 'Очистить список',
+            zipBuilding: 'Сборка ZIP...',
+            origSize: 'Исходный размер:',
+            processing: 'Обработка...',
+            btnRemove: 'Удалить',
+            btnDownload: 'Скачать',
+            rotTag: 'Поворот',
+            flipHTag: 'Отражено по гориз.',
+            flipVTag: 'Отражено по верт.',
+            modalInfoTpl: 'Разрешение: {w}×{h} px | Размер: {size}',
+            seoTitle: 'О бесплатном онлайн-конвертере и компрессоре изображений',
+            seoIntro: 'Этот инструмент создан для быстрой, безопасной и полностью бесплатной работы с картинками. В отличие от обычных онлайн-сервисов, здесь нет платных подписок, водяных знаков, регистрации и ограничений на количество файлов.',
+            seoCard1Title: '🔒 100% приватность без сервера',
+            seoCard1Text: 'Все фотографии обрабатываются локально в памяти вашего браузера. Ваши личные снимки, документы и макеты никуда не отправляются и не сохраняются в облаке.',
+            seoCard2Title: '🔄 Поддержка всех популярных форматов',
+            seoCard2Text: 'Конвертируйте фото с iPhone (HEIC/HEIF), векторные SVG, WEBP, AVIF, TIFF, BMP, GIF, PNG и JPG в нужный формат или создавайте готовые иконки favicon.ico для сайтов.',
+            seoCard3Title: '⚡ Сжатие до точного веса в КБ',
+            seoCard3Text: 'Укажите лимит размера (например, 60 КБ для сайта или доски объявлений), и алгоритм автоматически подберёт оптимальное качество сжатия для всей пачки файлов.',
+            sizes: ['Б', 'КБ', 'МБ', 'ГБ']
+        },
+        en: {
+            pageTitle: 'Free Online Image Converter & Compressor — JPG, PNG, WEBP, AVIF, HEIC, SVG, ICO',
+            mainTitle: 'Image Converter & Compressor',
+            freeBadge: '100% Free • No Registration',
+            themeLight: 'Light theme',
+            themeDark: 'Dark theme',
+            subtitle: 'Completely free local processing right in your browser with zero server uploads. Supports JPG, PNG, WEBP, AVIF, HEIC, SVG, TIFF, BMP, GIF, ICO.',
+            dropTitle: 'Drag & drop images here or click to select',
+            dropDesc: 'Drop a batch of mixed formats at once or paste an image from clipboard (Ctrl + V)',
+            selectFiles: 'Select files',
+            labelFormat: 'Target format:',
+            optWebp: 'WEBP (compact, best for web)',
+            optJpg: 'JPG (universal)',
+            optPng: 'PNG (lossless, with transparency)',
+            optAvif: 'AVIF (maximum compression)',
+            optIco: 'ICO (website favicon)',
+            optBmp: 'BMP (uncompressed raster)',
+            labelQuality: 'Compression quality:',
+            labelMaxWidth: 'Max width (px, empty = original):',
+            phMaxWidth: 'Example: 1200',
+            labelTargetKb: 'Compress to target size (KB, optional):',
+            phTargetKb: 'Example: 60',
+            transformLabel: 'Rotate & flip (all images):',
+            btnFlipH: '⇄ Flip horizontal',
+            btnFlipV: '⇅ Flip vertical',
+            btnReset: 'Reset',
+            labelBgColor: 'Background for transparent images (JPG / BMP):',
+            labelIcoSize: 'ICO icon size:',
+            autoRecalc: 'Auto-recalculate on settings change',
+            btnReprocess: 'Reprocess all',
+            btnDownloadAll: 'Download all (ZIP)',
+            btnClearAll: 'Clear list',
+            zipBuilding: 'Building ZIP...',
+            origSize: 'Original size:',
+            processing: 'Processing...',
+            btnRemove: 'Remove',
+            btnDownload: 'Download',
+            rotTag: 'Rotated',
+            flipHTag: 'Flipped H',
+            flipVTag: 'Flipped V',
+            modalInfoTpl: 'Resolution: {w}×{h} px | Size: {size}',
+            seoTitle: 'About Free Online Image Converter & Compressor',
+            seoIntro: 'This tool is built for fast, private, and 100% free image conversion and compression. Unlike typical online converters, there are no paid subscriptions, watermarks, sign-ups, or file limits.',
+            seoCard1Title: '🔒 100% Private — No Server Uploads',
+            seoCard1Text: 'All images are processed locally inside your browser memory. Your personal photos, documents, and designs never leave your device.',
+            seoCard2Title: '🔄 All Popular Formats Supported',
+            seoCard2Text: 'Convert iPhone photos (HEIC/HEIF), vector SVG, WEBP, AVIF, TIFF, BMP, GIF, PNG, and JPG, or generate ready-to-use favicon.ico icons for your website.',
+            seoCard3Title: '⚡ Compress to Exact File Size in KB',
+            seoCard3Text: 'Set a target size limit (for example, 60 KB for websites or listings) and the algorithm automatically finds the optimal quality for your entire batch.',
+            sizes: ['B', 'KB', 'MB', 'GB']
+        }
+    };
+
+    // Определение языка: сохранённый выбор или автоопределение по языку браузера
+    function detectInitialLang() {
+        const saved = localStorage.getItem('converter_lang');
+        if (saved === 'ru' || saved === 'en') return saved;
+        const navLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+        const ruGroup = ['ru', 'uk', 'be', 'kk'];
+        return ruGroup.some(code => navLang.startsWith(code)) ? 'ru' : 'en';
+    }
+
+    let currentLang = detectInitialLang();
+
+    const langToggle = document.getElementById('langToggle');
+    const langText = document.getElementById('langText');
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
     const themeText = document.getElementById('themeText');
@@ -32,14 +151,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const clearAllBtn = document.getElementById('clearAllBtn');
     const fileList = document.getElementById('fileList');
 
-    // Общие кнопки трансформации
     const rotateLeftAllBtn = document.getElementById('rotateLeftAll');
     const rotateRightAllBtn = document.getElementById('rotateRightAll');
     const flipHAllBtn = document.getElementById('flipHAll');
     const flipVAllBtn = document.getElementById('flipVAll');
     const resetTransformAllBtn = document.getElementById('resetTransformAll');
 
-    // Модальное окно
     const previewModal = document.getElementById('previewModal');
     const modalClose = document.getElementById('modalClose');
     const modalTitle = document.getElementById('modalTitle');
@@ -49,6 +166,40 @@ document.addEventListener('DOMContentLoaded', () => {
     let items = [];
     let idCounter = 1;
     let autoRecalcTimer = null;
+
+    function t(key) {
+        return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.title = t('pageTitle');
+        langText.textContent = lang === 'ru' ? 'EN' : 'RU';
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            el.textContent = t(key);
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            el.placeholder = t(key);
+        });
+
+        // Обновляем текст кнопки темы с учётом текущего режима
+        const isLight = document.body.classList.contains('light-theme');
+        themeText.textContent = isLight ? t('themeDark') : t('themeLight');
+
+        // Перерисовываем карточки файлов на новом языке
+        items.forEach(item => updateItemCard(item));
+    }
+
+    langToggle.addEventListener('click', () => {
+        const nextLang = currentLang === 'ru' ? 'en' : 'ru';
+        localStorage.setItem('converter_lang', nextLang);
+        applyLanguage(nextLang);
+    });
 
     // --- Аналитика посещений через анонимную авторизацию Firebase ---
     trackVisitor();
@@ -73,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sessionStorage.getItem('visit_logged')) return;
         sessionStorage.setItem('visit_logged', '1');
 
-        let country = 'Неизвестно';
+        let country = 'Unknown';
         let countryCode = 'UN';
         let city = '';
 
@@ -82,14 +233,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (res.ok) {
                 const geo = await res.json();
                 if (geo && geo.success !== false) {
-                    country = geo.country || 'Неизвестно';
+                    country = geo.country || 'Unknown';
                     countryCode = geo.country_code || 'UN';
                     city = geo.city || '';
                 }
             }
         } catch (e) {
             try {
-                country = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Неизвестно';
+                country = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown';
             } catch (_) {}
         }
 
@@ -104,7 +255,6 @@ document.addEventListener('DOMContentLoaded', () => {
             referrer: document.referrer || 'Прямой заход'
         };
 
-        // 1. Локальный резерв в браузере
         try {
             const localVisits = JSON.parse(localStorage.getItem('local_visits_log') || '[]');
             localVisits.push(visitRecord);
@@ -112,7 +262,6 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('local_visits_log', JSON.stringify(localVisits));
         } catch (_) {}
 
-        // 2. Авторизованная отправка в защищённую Firebase Realtime Database
         const idToken = await getAnonymousIdToken();
         if (idToken && FIREBASE_CONFIG.databaseURL) {
             const cleanUrl = FIREBASE_CONFIG.databaseURL.replace(/\/+$/, '');
@@ -131,16 +280,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isLight) {
             document.body.classList.add('light-theme');
             themeIcon.textContent = '🌙';
-            themeText.textContent = 'Тёмная тема';
+            themeText.textContent = t('themeDark');
         } else {
             document.body.classList.remove('light-theme');
             themeIcon.textContent = '☀️';
-            themeText.textContent = 'Светлая тема';
+            themeText.textContent = t('themeLight');
         }
     }
 
     const savedTheme = localStorage.getItem('converter_theme');
     applyTheme(savedTheme === 'light');
+    applyLanguage(currentLang);
 
     themeToggle.addEventListener('click', () => {
         const isCurrentlyLight = document.body.classList.contains('light-theme');
@@ -163,7 +313,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, delay);
     }
 
-    // Изменение качества ползунком и кнопками - / +
     function updateQuality(newVal) {
         const min = parseInt(qualityRange.min, 10);
         const max = parseInt(qualityRange.max, 10);
@@ -188,7 +337,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateQuality(parseInt(qualityRange.value, 10) + step);
     });
 
-    // Остальные поля настроек
     outputFormat.addEventListener('change', () => {
         const fmt = outputFormat.value;
         const supportsQuality = (fmt === 'image/webp' || fmt === 'image/jpeg' || fmt === 'image/avif');
@@ -250,7 +398,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateGlobalButtons();
     });
 
-    // Открытие диалога выбора файлов
     selectBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         fileInput.click();
@@ -267,7 +414,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Drag & Drop события
     ['dragenter', 'dragover'].forEach(evtName => {
         dropZone.addEventListener(evtName, (e) => {
             e.preventDefault();
@@ -291,7 +437,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Вставка из буфера обмена (Ctrl+V)
     window.addEventListener('paste', (e) => {
         const clipboardItems = e.clipboardData?.items;
         if (!clipboardItems) return;
@@ -307,7 +452,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Кнопки управления списком
     reprocessBtn.addEventListener('click', async () => {
         for (const item of items) {
             if (item.decodedImage) {
@@ -331,8 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (readyItems.length === 0) return;
 
         downloadAllBtn.disabled = true;
-        const origText = downloadAllBtn.textContent;
-        downloadAllBtn.textContent = 'Сборка ZIP...';
+        downloadAllBtn.textContent = t('zipBuilding');
 
         try {
             const zip = new JSZip();
@@ -357,20 +500,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const zipBlob = await zip.generateAsync({ type: 'blob' });
             triggerDownload(zipBlob, 'converted_images.zip');
         } catch (err) {
-            alert('Ошибка при создании ZIP-архива: ' + err.message);
+            alert('ZIP Error: ' + err.message);
         } finally {
-            downloadAllBtn.textContent = origText;
+            downloadAllBtn.textContent = t('btnDownloadAll');
             updateGlobalButtons();
         }
     });
 
-    // Закрытие модального окна
     modalClose.addEventListener('click', () => previewModal.classList.remove('active'));
     previewModal.addEventListener('click', (e) => {
         if (e.target === previewModal) previewModal.classList.remove('active');
     });
 
-    // Обработка новых файлов
     async function handleNewFiles(files) {
         for (const file of files) {
             const item = {
@@ -395,7 +536,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateGlobalButtons();
     }
 
-    // Декодирование любого входного формата
     async function decodeAndProcess(item) {
         try {
             item.status = 'decoding';
@@ -406,7 +546,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (ext === 'heic' || ext === 'heif' || file.type === 'image/heic' || file.type === 'image/heif') {
                 if (typeof heic2any === 'undefined') {
-                    throw new Error('Библиотека HEIC ещё не загрузилась. Попробуйте через пару секунд.');
+                    throw new Error('HEIC library is still loading. Try again in a moment.');
                 }
                 const convertedBlob = await heic2any({
                     blob: file,
@@ -417,11 +557,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 item.decodedImage = await loadImageFromBlob(singleBlob);
             } else if (ext === 'tif' || ext === 'tiff' || file.type === 'image/tiff') {
                 if (typeof UTIF === 'undefined') {
-                    throw new Error('Библиотека TIFF ещё не загрузилась.');
+                    throw new Error('TIFF library is still loading.');
                 }
                 const buffer = await file.arrayBuffer();
                 const ifds = UTIF.decode(buffer);
-                if (!ifds || ifds.length === 0) throw new Error('Не удалось прочитать TIFF файл');
+                if (!ifds || ifds.length === 0) throw new Error('Failed to read TIFF file');
                 UTIF.decodeImage(buffer, ifds[0]);
                 const rgba = UTIF.toRGBA8(ifds[0]);
                 const tempCanvas = document.createElement('canvas');
@@ -443,7 +583,7 @@ document.addEventListener('DOMContentLoaded', () => {
             await processItem(item);
         } catch (err) {
             item.status = 'error';
-            item.error = err.message || 'Ошибка чтения файла';
+            item.error = err.message || 'File read error';
             updateItemCard(item);
         }
     }
@@ -462,13 +602,12 @@ document.addEventListener('DOMContentLoaded', () => {
             };
             img.onerror = () => {
                 URL.revokeObjectURL(url);
-                reject(new Error('Формат не поддерживается браузером или файл поврежден'));
+                reject(new Error('Unsupported format or corrupted file'));
             };
             img.src = url;
         });
     }
 
-    // Конвертация, сжатие и трансформация изображения
     async function processItem(item) {
         if (!item.decodedImage) return;
 
@@ -532,7 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (!resultBlob) {
-                throw new Error(`Браузер не поддерживает экспорт в формат ${fmt}`);
+                throw new Error(`Browser does not support exporting to ${fmt}`);
             }
 
             if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
@@ -546,7 +685,7 @@ document.addEventListener('DOMContentLoaded', () => {
             updateItemCard(item);
         } catch (err) {
             item.status = 'error';
-            item.error = err.message || 'Ошибка конвертации';
+            item.error = err.message || 'Conversion error';
             updateItemCard(item);
         }
     }
@@ -662,9 +801,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function getTransformDescription(item) {
         const parts = [];
-        if (item.rotate !== 0) parts.push(`Поворот ${item.rotate}°`);
-        if (item.flipH) parts.push('Отражено по гориз.');
-        if (item.flipV) parts.push('Отражено по верт.');
+        if (item.rotate !== 0) parts.push(`${t('rotTag')} ${item.rotate}°`);
+        if (item.flipH) parts.push(t('flipHTag'));
+        if (item.flipV) parts.push(t('flipVTag'));
         return parts.length > 0 ? `<div class="transform-tag">${parts.join(' • ')}</div>` : '';
     }
 
@@ -679,7 +818,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="file-info-left">
                     <div class="file-meta">
                         <div class="file-name">${escapeHtml(item.originalFile.name)}</div>
-                        <div class="file-stats">Исходный размер: ${origSizeStr} <span class="badge badge-status">Обработка...</span></div>
+                        <div class="file-stats">${t('origSize')} ${origSizeStr} <span class="badge badge-status">${t('processing')}</span></div>
                     </div>
                 </div>
             `;
@@ -695,7 +834,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
                 <div class="file-actions">
-                    <button type="button" class="btn btn-danger btn-small" data-remove="${item.id}">Удалить</button>
+                    <button type="button" class="btn btn-danger btn-small" data-remove="${item.id}">${t('btnRemove')}</button>
                 </div>
             `;
             bindCardEvents(card, item);
@@ -709,7 +848,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         card.innerHTML = `
             <div class="file-info-left">
-                <img src="${item.outputUrl}" alt="Превью" class="thumb" data-preview="${item.id}" title="Нажмите для увеличения">
+                <img src="${item.outputUrl}" alt="Preview" class="thumb" data-preview="${item.id}">
                 <div class="file-meta">
                     <div class="file-name" title="${escapeHtml(item.outputName)}">${escapeHtml(item.outputName)}</div>
                     <div class="file-stats">
@@ -721,11 +860,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
             <div class="file-actions">
-                <button type="button" class="btn btn-secondary btn-icon" data-rot-left="${item.id}" title="Повернуть на 90° влево">↺</button>
-                <button type="button" class="btn btn-secondary btn-icon" data-rot-right="${item.id}" title="Повернуть на 90° вправо">↻</button>
-                <button type="button" class="btn btn-secondary btn-icon" data-flip-h="${item.id}" title="Отразить по горизонтали">⇄</button>
-                <button type="button" class="btn btn-secondary btn-icon" data-flip-v="${item.id}" title="Отразить по вертикали">⇅</button>
-                <button type="button" class="btn btn-primary btn-small" data-download="${item.id}">Скачать</button>
+                <button type="button" class="btn btn-secondary btn-icon" data-rot-left="${item.id}">↺</button>
+                <button type="button" class="btn btn-secondary btn-icon" data-rot-right="${item.id}">↻</button>
+                <button type="button" class="btn btn-secondary btn-icon" data-flip-h="${item.id}">⇄</button>
+                <button type="button" class="btn btn-secondary btn-icon" data-flip-v="${item.id}">⇅</button>
+                <button type="button" class="btn btn-primary btn-small" data-download="${item.id}">${t('btnDownload')}</button>
                 <button type="button" class="btn btn-danger btn-small" data-remove="${item.id}">✕</button>
             </div>
         `;
@@ -787,7 +926,10 @@ document.addEventListener('DOMContentLoaded', () => {
             thumb.addEventListener('click', () => {
                 modalTitle.textContent = item.outputName;
                 modalImg.src = item.outputUrl;
-                modalInfo.textContent = `Разрешение: ${item.width}×${item.height} px | Размер: ${formatBytes(item.outputBlob.size)}`;
+                modalInfo.textContent = t('modalInfoTpl')
+                    .replace('{w}', item.width)
+                    .replace('{h}', item.height)
+                    .replace('{size}', formatBytes(item.outputBlob.size));
                 previewModal.classList.add('active');
             });
         }
@@ -832,9 +974,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function formatBytes(bytes) {
-        if (bytes === 0) return '0 Б';
+        const sizes = t('sizes');
+        if (bytes === 0) return `0 ${sizes[0]}`;
         const k = 1024;
-        const sizes = ['Б', 'КБ', 'МБ', 'ГБ'];
         const i = Math.floor(Math.log(bytes) / Math.log(k));
         return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
     }

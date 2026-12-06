@@ -3,7 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Универсальный конвертер и сжиматель изображений</title>
+    <title>Бесплатный онлайн конвертер и сжиматель изображений — JPG, PNG, WEBP, AVIF, HEIC, SVG, ICO</title>
+    <meta name="description" content="100% бесплатный онлайн конвертер и компрессор картинок без регистрации и лимитов. Перевод HEIC, WEBP, AVIF, SVG, TIFF, BMP, PNG в JPG и ICO, сжатие до нужного веса в КБ прямо в браузере без загрузки на сервер.">
+    <meta name="keywords" content="конвертер изображений онлайн бесплатно, сжать фото до нужного размера кб, heic в jpg, webp в jpg, png в ico, avif конвертер, бесплатный компрессор картинок, free image converter, compress image to kb">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph для красивого отображения ссылки в соцсетях и мессенджерах -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Бесплатный конвертер и сжиматель изображений в браузере">
+    <meta property="og:description" content="Полностью бесплатный инструмент без рекламы и регистрации: конвертация любых форматов (HEIC, WEBP, AVIF, SVG, PNG, JPG, ICO) и сжатие до заданного веса в КБ локально на вашем устройстве.">
+
+    <!-- Микроразметка Schema.org для поисковиков (бесплатное веб-приложение) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Universal Image Converter & Compressor",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free browser-based image converter and compressor supporting JPG, PNG, WEBP, AVIF, HEIC, SVG, TIFF, BMP, GIF, and ICO without uploading files to a server."
+    }
+    </script>
+
     <link rel="stylesheet" href="style.css">
     <!-- Библиотеки для редких форматов (HEIC, TIFF) и упаковки в ZIP -->
     <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" defer></script>
@@ -15,13 +41,22 @@
     <div class="container">
         <header class="header">
             <div class="header-top">
-                <h1>Конвертер и сжиматель картинок</h1>
-                <button type="button" class="btn-theme" id="themeToggle" title="Переключить тему">
-                    <span id="themeIcon">☀️</span>
-                    <span id="themeText">Светлая тема</span>
-                </button>
+                <div class="title-wrap">
+                    <h1 data-i18n="mainTitle">Конвертер и сжиматель картинок</h1>
+                    <span class="free-pill" data-i18n="freeBadge">100% Бесплатно • Без регистрации</span>
+                </div>
+                <div class="header-controls">
+                    <button type="button" class="btn-theme" id="langToggle" title="Switch language / Сменить язык">
+                        <span>🌐</span>
+                        <span id="langText">EN</span>
+                    </button>
+                    <button type="button" class="btn-theme" id="themeToggle" title="Переключить тему">
+                        <span id="themeIcon">☀️</span>
+                        <span id="themeText" data-i18n="themeLight">Светлая тема</span>
+                    </button>
+                </div>
             </div>
-            <p class="subtitle">Локальная обработка в браузере без загрузки на сервер. Поддержка JPG, PNG, WEBP, AVIF, HEIC, SVG, TIFF, BMP, GIF, ICO.</p>
+            <p class="subtitle" data-i18n="subtitle">Полностью бесплатная локальная обработка прямо в браузере без загрузки файлов на сервер. Поддержка JPG, PNG, WEBP, AVIF, HEIC, SVG, TIFF, BMP, GIF, ICO.</p>
         </header>
 
         <!-- Зона загрузки -->
@@ -29,9 +64,9 @@
             <input type="file" id="fileInput" multiple accept="image/*,.heic,.heif,.tif,.tiff,.svg,.bmp,.ico,.avif,.webp" hidden>
             <div class="drop-content">
                 <div class="drop-icon">🖼️</div>
-                <h2>Перетащите изображения сюда или нажмите для выбора</h2>
-                <p>Можно закинуть сразу пачку разных форматов или вставить картинку из буфера (<strong>Ctrl + V</strong>)</p>
-                <button type="button" class="btn btn-primary" id="selectBtn">Выбрать файлы</button>
+                <h2 data-i18n="dropTitle">Перетащите изображения сюда или нажмите для выбора</h2>
+                <p data-i18n="dropDesc">Можно закинуть сразу пачку разных форматов или вставить картинку из буфера (Ctrl + V)</p>
+                <button type="button" class="btn btn-primary" id="selectBtn" data-i18n="selectFiles">Выбрать файлы</button>
             </div>
         </section>
 
@@ -39,56 +74,56 @@
         <section class="controls-panel" id="controlsPanel">
             <div class="controls-grid">
                 <div class="control-group">
-                    <label for="outputFormat">Целевой формат:</label>
+                    <label for="outputFormat" data-i18n="labelFormat">Целевой формат:</label>
                     <select id="outputFormat">
-                        <option value="image/webp" selected>WEBP (для сайтов, компактный)</option>
-                        <option value="image/jpeg">JPG (универсальный)</option>
-                        <option value="image/png">PNG (без потерь, с прозрачностью)</option>
-                        <option value="image/avif">AVIF (максимальное сжатие)</option>
-                        <option value="image/x-icon">ICO (фавиконка для сайта)</option>
-                        <option value="image/bmp">BMP (растр без сжатия)</option>
+                        <option value="image/webp" selected data-i18n="optWebp">WEBP (для сайтов, компактный)</option>
+                        <option value="image/jpeg" data-i18n="optJpg">JPG (универсальный)</option>
+                        <option value="image/png" data-i18n="optPng">PNG (без потерь, с прозрачностью)</option>
+                        <option value="image/avif" data-i18n="optAvif">AVIF (максимальное сжатие)</option>
+                        <option value="image/x-icon" data-i18n="optIco">ICO (фавиконка для сайта)</option>
+                        <option value="image/bmp" data-i18n="optBmp">BMP (растр без сжатия)</option>
                     </select>
                 </div>
 
                 <div class="control-group" id="qualityGroup">
-                    <label for="qualityRange">Качество сжатия: <span id="qualityValue">85%</span></label>
+                    <label for="qualityRange"><span data-i18n="labelQuality">Качество сжатия:</span> <span id="qualityValue">85%</span></label>
                     <div class="quality-slider-row">
-                        <button type="button" class="btn btn-secondary btn-step" id="qualityMinus" title="Уменьшить на 1% (Shift: на 5%)">−</button>
+                        <button type="button" class="btn btn-secondary btn-step" id="qualityMinus" title="-1% (Shift: -5%)">−</button>
                         <input type="range" id="qualityRange" min="5" max="100" value="85">
-                        <button type="button" class="btn btn-secondary btn-step" id="qualityPlus" title="Увеличить на 1% (Shift: на 5%)">+</button>
+                        <button type="button" class="btn btn-secondary btn-step" id="qualityPlus" title="+1% (Shift: +5%)">+</button>
                     </div>
                 </div>
 
                 <div class="control-group">
-                    <label for="maxWidth">Макс. ширина (px, пусто = оригинал):</label>
-                    <input type="number" id="maxWidth" placeholder="Например: 1200" min="16" max="10000">
+                    <label for="maxWidth" data-i18n="labelMaxWidth">Макс. ширина (px, пусто = оригинал):</label>
+                    <input type="number" id="maxWidth" data-i18n-placeholder="phMaxWidth" placeholder="Например: 1200" min="16" max="10000">
                 </div>
 
                 <div class="control-group">
-                    <label for="targetKb">Сжать до веса (КБ, опционально):</label>
-                    <input type="number" id="targetKb" placeholder="Например: 60" min="5" max="50000">
+                    <label for="targetKb" data-i18n="labelTargetKb">Сжать до веса (КБ, опционально):</label>
+                    <input type="number" id="targetKb" data-i18n-placeholder="phTargetKb" placeholder="Например: 60" min="5" max="50000">
                 </div>
             </div>
 
             <!-- Инструменты трансформации для всех картинок -->
             <div class="transform-bar">
-                <span class="transform-label">Поворот и отражение (для всех):</span>
+                <span class="transform-label" data-i18n="transformLabel">Поворот и отражение (для всех):</span>
                 <div class="transform-buttons">
-                    <button type="button" class="btn btn-secondary btn-small" id="rotateLeftAll" title="Повернуть все на 90° влево">↺ −90°</button>
-                    <button type="button" class="btn btn-secondary btn-small" id="rotateRightAll" title="Повернуть все на 90° вправо">↻ +90°</button>
-                    <button type="button" class="btn btn-secondary btn-small" id="flipHAll" title="Отразить все по горизонтали">⇄ По горизонтали</button>
-                    <button type="button" class="btn btn-secondary btn-small" id="flipVAll" title="Отразить все по вертикали">⇅ По вертикали</button>
-                    <button type="button" class="btn btn-secondary btn-small" id="resetTransformAll" title="Сбросить повороты и отражения">Сбросить</button>
+                    <button type="button" class="btn btn-secondary btn-small" id="rotateLeftAll">↺ −90°</button>
+                    <button type="button" class="btn btn-secondary btn-small" id="rotateRightAll">↻ +90°</button>
+                    <button type="button" class="btn btn-secondary btn-small" id="flipHAll" data-i18n="btnFlipH">⇄ По горизонтали</button>
+                    <button type="button" class="btn btn-secondary btn-small" id="flipVAll" data-i18n="btnFlipV">⇅ По вертикали</button>
+                    <button type="button" class="btn btn-secondary btn-small" id="resetTransformAll" data-i18n="btnReset">Сбросить</button>
                 </div>
             </div>
 
             <div class="bg-color-row" id="bgColorRow" style="display: none;">
-                <label for="bgColor">Фон для прозрачных картинок (для JPG / BMP):</label>
+                <label for="bgColor" data-i18n="labelBgColor">Фон для прозрачных картинок (для JPG / BMP):</label>
                 <input type="color" id="bgColor" value="#ffffff">
             </div>
 
             <div class="ico-size-row" id="icoSizeRow" style="display: none;">
-                <label for="icoSize">Размер иконки ICO:</label>
+                <label for="icoSize" data-i18n="labelIcoSize">Размер иконки ICO:</label>
                 <select id="icoSize">
                     <option value="16">16 × 16 px</option>
                     <option value="32">32 × 32 px</option>
@@ -102,18 +137,38 @@
             <div class="actions-bar">
                 <label class="auto-recalc-toggle">
                     <input type="checkbox" id="autoRecalcCheck" checked>
-                    <span>Автопересчёт при изменении настроек</span>
+                    <span data-i18n="autoRecalc">Автопересчёт при изменении настроек</span>
                 </label>
                 <div class="actions-buttons">
-                    <button type="button" class="btn btn-primary" id="reprocessBtn">Пересчитать все</button>
-                    <button type="button" class="btn btn-success" id="downloadAllBtn" disabled>Скачать всё (ZIP)</button>
-                    <button type="button" class="btn btn-danger" id="clearAllBtn" disabled>Очистить список</button>
+                    <button type="button" class="btn btn-primary" id="reprocessBtn" data-i18n="btnReprocess">Пересчитать все</button>
+                    <button type="button" class="btn btn-success" id="downloadAllBtn" disabled data-i18n="btnDownloadAll">Скачать всё (ZIP)</button>
+                    <button type="button" class="btn btn-danger" id="clearAllBtn" disabled data-i18n="btnClearAll">Очистить список</button>
                 </div>
             </div>
         </section>
 
         <!-- Список обработанных файлов -->
         <section class="file-list" id="fileList"></section>
+
+        <!-- SEO и информационный блок о сервисе -->
+        <footer class="seo-section">
+            <h2 data-i18n="seoTitle">О бесплатном онлайн-конвертере и компрессоре изображений</h2>
+            <p data-i18n="seoIntro">Этот инструмент создан для быстрой, безопасной и полностью бесплатной работы с картинками. В отличие от обычных онлайн-сервисов, здесь нет платных подписок, водяных знаков, регистрации и ограничений на количество файлов.</p>
+            <div class="seo-grid">
+                <div class="seo-card">
+                    <h3 data-i18n="seoCard1Title">🔒 100% приватность без сервера</h3>
+                    <p data-i18n="seoCard1Text">Все фотографии обрабатываются локально в памяти вашего браузера. Ваши личные снимки, документы и макеты никуда не отправляются и не сохраняются в облаке.</p>
+                </div>
+                <div class="seo-card">
+                    <h3 data-i18n="seoCard2Title">🔄 Поддержка всех популярных форматов</h3>
+                    <p data-i18n="seoCard2Text">Конвертируйте фото с iPhone (HEIC/HEIF), векторные SVG, WEBP, AVIF, TIFF, BMP, GIF, PNG и JPG в нужный формат или создавайте готовые иконки favicon.ico для сайтов.</p>
+                </div>
+                <div class="seo-card">
+                    <h3 data-i18n="seoCard3Title">⚡ Сжатие до точного веса в КБ</h3>
+                    <p data-i18n="seoCard3Text">Укажите лимит размера (например, 60 КБ для сайта или доски объявлений), и алгоритм автоматически подберёт оптимальное качество сжатия для всей пачки файлов.</p>
+                </div>
+            </div>
+        </footer>
     </div>
 
     <!-- Модальное окно предпросмотра -->
